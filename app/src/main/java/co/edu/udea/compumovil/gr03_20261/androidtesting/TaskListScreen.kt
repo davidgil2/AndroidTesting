@@ -13,6 +13,21 @@ import androidx.compose.ui.unit.dp
 fun TaskListScreen() {
     var taskText by remember { mutableStateOf("") }
     val tasks = remember { mutableStateListOf<String>() }
+    var showDialog by remember { mutableStateOf(false) }
+
+    // Diálogo de error (Esta es la "segunda ventana" para el test Multi-Window)
+    if (showDialog) {
+        AlertDialog(
+            onDismissRequest = { showDialog = false },
+            title = { Text("Error") },
+            text = { Text("Task cannot be empty") },
+            confirmButton = {
+                TextButton(onClick = { showDialog = false }) {
+                    Text("OK")
+                }
+            }
+        )
+    }
 
     Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
         Row(modifier = Modifier.fillMaxWidth()) {
@@ -27,6 +42,8 @@ fun TaskListScreen() {
                     if (taskText.isNotBlank()) {
                         tasks.add(taskText)
                         taskText = ""
+                    } else {
+                        showDialog = true
                     }
                 },
                 modifier = Modifier.padding(start = 8.dp).testTag("addButton")
