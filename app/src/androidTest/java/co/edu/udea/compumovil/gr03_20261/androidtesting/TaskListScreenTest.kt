@@ -30,7 +30,6 @@ class TaskListScreenTest {
         composeTestRule.onNodeWithTag("addButton").performClick()
 
         // Verificamos que el Diálogo aparece usando exclusivamente Compose Testing APIs.
-        // Espresso NO debe usarse aquí porque el diálogo es un Composable (AlertDialog).
         composeTestRule.onNodeWithText("Task cannot be empty").assertIsDisplayed()
             
         // Cerramos el diálogo haciendo click en el botón OK
